@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六下社會 6-4｜臺灣的城鄉與永續發展・30分鐘複習挑戰站</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">六下社會・第4單元</span>
+        <h1>臺灣的城鄉與永續發展</h1>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="timer-pill" id="timer-pill" title="30分鐘複習計時器">
+          <span class="timer-icon" aria-hidden="true">⏱</span>
+          <span class="timer-label">剩餘</span>
+          <span class="timer-value" id="timer-display">30:00</span>
+          <button type="button" class="btn-mini" id="timer-toggle-btn">開始</button>
+          <button type="button" class="btn-mini btn-mini-ghost" id="timer-reset-btn" title="重設計時">↺</button>
+        </div>
+
+        <div class="score-pill" id="header-progress">
+          <span>總進度</span>
+          <strong id="progress-count">0 / 31</strong>
+        </div>
+      </div>
+    </div>
+
+    <nav class="stage-nav" aria-label="學習關卡導覽">
+      <button type="button" class="nav-tab active" data-view="home">🏠 30分鐘任務總覽</button>
+      <button type="button" class="nav-tab" data-view="review">📖 重點速覽 (6分)</button>
+      <button type="button" class="nav-tab" data-view="stage1">⭕ 第一關：是非辨析</button>
+      <button type="button" class="nav-tab" data-view="stage2">🎯 第二關：精選單選</button>
+      <button type="button" class="nav-tab" data-view="stage3">🔗 第三關：連線配對</button>
+      <button type="button" class="nav-tab" data-view="stage4">⏳ 第四關：時序步驟</button>
+      <button type="button" class="nav-tab" data-view="stage5">🧩 第五關：分類填空</button>
+      <button type="button" class="nav-tab" data-view="report">🏆 成績與錯題</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 首頁總覽 -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <p class="eyebrow">六年級社會複習計畫（對應課本第 88–117 頁）</p>
+          <h2>歡迎來到「城鄉永續探索站」！</h2>
+          <p class="hero-desc">
+            這趟 <strong>30 分鐘</strong> 的互動複習之旅，帶你用 6 種不同題型徹底掌握「工業化與都市化」、「生活圈發展」、「城鄉永續與環保」及「小小探究家」。準備好了嗎？按下計時器就出發！
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="start-journey-btn">🚀 啟動 30 分鐘複習之旅</button>
+            <button type="button" class="btn btn-secondary btn-lg" id="jump-quiz-btn">⚡ 直接進入題目闖關</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 280 210" class="hero-svg">
+            <rect x="8" y="8" width="264" height="194" rx="22" fill="#ECFDF5" stroke="#99F6E4" stroke-width="2" />
+            <!-- 山與鄉村 -->
+            <path d="M22 155 L75 82 L126 155 Z" fill="#34D399" />
+            <path d="M88 155 L138 98 L182 155 Z" fill="#10B981" />
+            <circle cx="58" cy="48" r="16" fill="#FBBF24" />
+            <!-- 都市高樓 -->
+            <rect x="172" y="70" width="28" height="85" rx="4" fill="#0F766E" />
+            <rect x="206" y="48" width="34" height="107" rx="4" fill="#0284C7" />
+            <rect x="180" y="82" width="5" height="8" fill="#CCFBF1" />
+            <rect x="189" y="82" width="5" height="8" fill="#CCFBF1" />
+            <rect x="180" y="98" width="5" height="8" fill="#CCFBF1" />
+            <rect x="189" y="98" width="5" height="8" fill="#CCFBF1" />
+            <rect x="214" y="62" width="6" height="9" fill="#E0F2FE" />
+            <rect x="226" y="62" width="6" height="9" fill="#E0F2FE" />
+            <rect x="214" y="80" width="6" height="9" fill="#E0F2FE" />
+            <rect x="226" y="80" width="6" height="9" fill="#E0F2FE" />
+            <!-- 雙向交流弧線 -->
+            <path d="M90 172 Q145 190 212 172" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="140" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">城鄉互賴・永續共好</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="section-heading">📅 30 分鐘學習時間配置建議</h3>
+      <div class="roadmap-grid">
+        <article class="roadmap-card" data-goto="review">
+          <div class="roadmap-time">約 6 分鐘</div>
+          <h4>📖 重點速覽充電站</h4>
+          <p>四大主題圖文筆記＋互動檢核，快速喚醒課本記憶。</p>
+          <span class="roadmap-status" id="status-review">待複習</span>
+        </article>
+        <article class="roadmap-card" data-goto="stage1">
+          <div class="roadmap-time">約 3 分鐘</div>
+          <h4>⭕ 第一關：是非辨析</h4>
+          <p>6 題觀念對錯判斷，抓出課本最容易混淆的陷阱。</p>
+          <span class="roadmap-status" id="status-stage1">0 / 6</span>
+        </article>
+        <article class="roadmap-card" data-goto="stage2">
+          <div class="roadmap-time">約 8 分鐘</div>
+          <h4>🎯 第二關：精選單選</h4>
+          <p>14 題等字數、選項隨機排列的單選題，實力真考驗！</p>
+          <span class="roadmap-status" id="status-stage2">0 / 14</span>
+        </article>
+        <article class="roadmap-card" data-goto="stage3">
+          <div class="roadmap-time">約 4 分鐘</div>
+          <h4>🔗 第三關：連線配對</h4>
+          <p>3 組地名與政策配對挑戰，串聯全臺城鄉案例。</p>
+          <span class="roadmap-status" id="status-stage3">0 / 3</span>
+        </article>
+        <article class="roadmap-card" data-goto="stage4">
+          <div class="roadmap-time">約 4 分鐘</div>
+          <h4>⏳ 第四關：時序步驟</h4>
+          <p>3 題歷史演變與探究步驟排序，培養時間脈絡感。</p>
+          <span class="roadmap-status" id="status-stage4">0 / 3</span>
+        </article>
+        <article class="roadmap-card" data-goto="stage5">
+          <div class="roadmap-time">約 5 分鐘</div>
+          <h4>🧩 第五關：分類與填空</h4>
+          <p>2 組情境分類＋3 篇課文填空，檢驗整合與應用能力。</p>
+          <span class="roadmap-status" id="status-stage5">0 / 5</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 觀念複習區 -->
+    <section id="view-review" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">階段一｜建議時間 6 分鐘</span>
+          <h2>📖 課本重點速覽充電站</h2>
+        </div>
+        <button type="button" class="btn btn-primary" data-goto="stage1">複習完成，前往第一關 →</button>
+      </div>
+
+      <div class="review-tabs" id="review-tabs"></div>
+      <div class="review-content-card" id="review-content"></div>
+    </section>
+
+    <!-- 第一關：是非題 -->
+    <section id="view-stage1" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">第一關｜是非判斷題（共 6 題）</span>
+          <h2>⭕ 觀念雷達：對還是錯？</h2>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-secondary" data-goto="review">← 回重點速覽</button>
+          <button type="button" class="btn btn-primary" data-goto="stage2">前往第二關 →</button>
+        </div>
+      </div>
+      <div id="stage1-container" class="question-list"></div>
+    </section>
+
+    <!-- 第二關：四選一單選題 -->
+    <section id="view-stage2" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">第二關｜四選一單選題（共 14 題・選項等字數＆隨機排列）</span>
+          <h2>🎯 精準選擇大挑戰</h2>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-outline" id="reshuffle-mcq-btn" title="重新隨機洗牌所有單選題的選項位置">🔀 重新洗牌選項</button>
+          <button type="button" class="btn btn-primary" data-goto="stage3">前往第三關 →</button>
+        </div>
+      </div>
+      <div class="info-banner">
+        💡 小提醒：每題四個選項字數都相同、答案位置隨機分布，請仔細讀懂題意後再作答喔！
+      </div>
+      <div id="stage2-container" class="question-list"></div>
+    </section>
+
+    <!-- 第三關：配對題 -->
+    <section id="view-stage3" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">第三關｜配對連線題（共 3 組）</span>
+          <h2>🔗 城鄉密碼連連看</h2>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-secondary" data-goto="stage2">← 回上一關</button>
+          <button type="button" class="btn btn-primary" data-goto="stage4">前往第四關 →</button>
+        </div>
+      </div>
+      <div class="info-banner">
+        💡 操作方式：先點選左欄任一張卡片，再點選右欄對應的說明，全部配好後按下「檢查配對」！
+      </div>
+      <div id="stage3-container" class="question-list"></div>
+    </section>
+
+    <!-- 第四關：排序題 -->
+    <section id="view-stage4" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">第四關｜歷史與步驟排序題（共 3 題）</span>
+          <h2>⏳ 時光隧道與探究排排看</h2>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-secondary" data-goto="stage3">← 回上一關</button>
+          <button type="button" class="btn btn-primary" data-goto="stage5">前往第五關 →</button>
+        </div>
+      </div>
+      <div class="info-banner">
+        💡 操作方式：使用「↑ 上移」或「↓ 下移」按鈕調整順序（從最早／第一步排到最晚／最後一步），排好後按下「檢查順序」。
+      </div>
+      <div id="stage4-container" class="question-list"></div>
+    </section>
+
+    <!-- 第五關：分類題 + 選詞填空題 -->
+    <section id="view-stage5" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">第五關｜情境分類（2 組）＋ 關鍵詞填空（3 篇）</span>
+          <h2>🧩 綜合實力大應用</h2>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-secondary" data-goto="stage4">← 回上一關</button>
+          <button type="button" class="btn btn-primary" data-goto="report">看成績與錯題 →</button>
+        </div>
+      </div>
+      <div id="stage5-container" class="question-list"></div>
+    </section>
+
+    <!-- 成績單與錯題複習 -->
+    <section id="view-report" class="view">
+      <div class="view-header">
+        <div>
+          <span class="stage-tag">階段三｜學習成果診斷與錯題訂正</span>
+          <h2>🏆 我的 6-4 複習成績單</h2>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-outline" id="reset-all-btn">🔄 全部清空重新練習</button>
+        </div>
+      </div>
+      <div id="report-container"></div>
+    </section>
+  </main>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
